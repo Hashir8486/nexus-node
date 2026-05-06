@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NexusNode
+
+A real-time community application to connect people worldwide through shared interests — built with Next.js, Prisma, Socket.IO, and Tailwind CSS.
+
+## Features
+
+- **User Authentication** — Sign up, login, profile management with NextAuth.js
+- **Community Servers** — Create and join servers organized around topics
+- **Channels** — Text, Voice, and Video channel types within each server
+- **Real-Time Messaging** — Instant messaging powered by Socket.IO
+- **Friend System** — Send/accept friend requests, manage friends list
+- **Direct Messages** — 1:1 conversations between users
+- **Member Management** — Role-based permissions (Admin, Moderator, Guest)
+- **Invite System** — Unique invite links to join servers
+- **Responsive Design** — Works across desktop, tablet, and mobile
+- **Dark/Light Mode** — Automatic theme based on system preference
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 16, React, TypeScript |
+| Styling | Tailwind CSS |
+| Database | SQLite + Prisma ORM |
+| Auth | NextAuth.js (Credentials) |
+| Real-Time | Socket.IO |
+| State | Zustand |
+| HTTP | Axios |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm
+
+### Installation
 
 ```bash
+# Clone the repo
+git clone https://github.com/Hashir8486/nexus-node.git
+cd nexus-node
+
+# Install dependencies
+npm install
+
+# Generate Prisma client
+npx prisma generate
+
+# Run database migrations
+npx prisma migrate dev
+
+# Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a `.env` file in the root directory:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+DATABASE_URL="file:./dev.db"
+NEXTAUTH_SECRET="your-secret-key-here"
+NEXTAUTH_URL="http://localhost:3000"
+```
 
-## Learn More
+### Running the Socket.IO Server
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx tsx socket-server.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The Next.js app runs on `http://localhost:3000` and the Socket.IO server on `http://localhost:3001`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+src/
+├── app/
+│   ├── (auth)/           # Login & Register pages
+│   ├── (main)/           # Main app (servers, channels, friends)
+│   ├── api/              # API routes
+│   └── invite/           # Invite code handler
+├── components/
+│   ├── chat/             # Chat messages, input, header
+│   ├── modals/           # Create server, invite, channel modals
+│   ├── navigation/       # Server list sidebar
+│   ├── providers/        # Auth, Socket, Modal providers
+│   ├── server/           # Server sidebar, channels, members
+│   └── ui/               # Reusable UI components
+├── hooks/                # Custom React hooks
+├── lib/                  # Database, auth, utilities
+└── types/                # TypeScript type definitions
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Team
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Peeyush Madaan** — Frontend design, UI/UX, React components
+- **Mohd Hashir Siddiqui** — Full-stack development, UI/UX, user experience
+
+## License
+
+This project is part of a B.Tech Minor Project at JECRC University, Jaipur.
